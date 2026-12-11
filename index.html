@@ -3,383 +3,463 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vivek AI Studio PRO</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Vivek AI Master Pro</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#0b1020;color:white;
- font-family:Arial,sans-serif;
+ margin:0;background:#212121;color:#eee;
+ font-family:Arial,sans-serif;height:100vh;
+ display:flex;flex-direction:column;
 }
 header{
- padding:20px;text-align:center;
- background:#172442;border-bottom:1px solid #344464;
+ height:62px;display:flex;align-items:center;
+ justify-content:space-between;padding:0 17px;
+ border-bottom:1px solid #373737;
 }
-header h1{color:#40e5b5;margin:5px}
-nav{
- display:flex;gap:8px;overflow-x:auto;
- padding:12px;background:#121b30;
+.brand{font-size:19px;font-weight:bold}
+button{cursor:pointer;color:inherit}
+.menuBtn{
+ background:none;border:0;font-size:28px;
+ padding:5px 12px;border-radius:10px;
 }
-nav button{white-space:nowrap}
-main{max-width:900px;margin:auto;padding:14px}
+.menuBtn:hover{background:#383838}
+.menu{
+ display:none;position:absolute;right:12px;top:55px;
+ background:#303030;border:1px solid #505050;
+ width:245px;border-radius:13px;padding:8px;
+ z-index:5;box-shadow:0 8px 25px #0008;
+ max-height:80vh;overflow:auto;
+}
+.menu button{
+ display:block;width:100%;text-align:left;
+ border:0;background:transparent;padding:13px;
+ border-radius:8px;font-size:14px;
+}
+.menu button:hover{background:#454545}
+main{
+ flex:1;display:flex;flex-direction:column;
+ min-height:0;position:relative;
+}
+.home{
+ flex:1;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ padding:20px;gap:25px;
+}
+.welcome{text-align:center}
+.welcome h1{font-size:29px;margin:0 0 12px}
+.welcome p{color:#aaa;font-size:15px}
+.inputBox{
+ width:100%;max-width:760px;
+ background:#303030;border:1px solid #505050;
+ border-radius:25px;padding:13px 16px;
+}
+.inputBox textarea{
+ width:100%;resize:none;outline:none;
+ border:0;background:transparent;color:white;
+ font-size:16px;min-height:45px;max-height:130px;
+ font-family:Arial;padding:8px;
+}
+.tools{
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.toolGroup{display:flex;gap:8px;align-items:center}
+.tool{
+ background:transparent;border:0;
+ font-size:22px;padding:8px;border-radius:50%;
+}
+.tool:hover{background:#484848}
+.send{
+ background:#eee;color:#111;border:0;
+ border-radius:50%;width:39px;height:39px;
+ font-size:21px;font-weight:bold;
+}
+.chat{
+ display:none;flex:1;overflow-y:auto;
+ padding:20px 15px 25px;
+ width:100%;max-width:800px;
+ margin:auto;flex-direction:column;gap:22px;
+}
+.msg{line-height:1.7;font-size:15px;white-space:pre-wrap;
+ overflow-wrap:anywhere}
+.userMsg{
+ align-self:flex-end;background:#303030;
+ border-radius:20px;padding:12px 17px;
+ max-width:85%;
+}
+.aiMsg{align-self:flex-start;width:100%}
+.aiMsg pre{
+ background:#151515;padding:15px;
+ border-radius:12px;overflow:auto;
+}
+.bottom{
+ padding:12px 15px 16px;
+ display:flex;justify-content:center;
+ color:#888;font-size:11px;
+}
+.page{
+ display:none;flex:1;overflow:auto;
+ padding:20px;max-width:800px;width:100%;margin:auto;
+}
+.page h2{font-size:23px}
 .card{
- background:#192640;border:1px solid #30415f;
- border-radius:15px;padding:16px;margin-bottom:15px;
+ background:#303030;padding:17px;
+ border-radius:15px;margin:14px 0;
 }
-h2{color:#40e5b5;font-size:20px}
-button{
- border:0;border-radius:9px;padding:12px;
- background:#40e5b5;color:#071a18;
- font-weight:bold;margin:4px;cursor:pointer;
+.card input,.card textarea,.card select{
+ display:block;width:100%;padding:13px;
+ background:#212121;color:white;
+ border:1px solid #555;border-radius:10px;
+ margin:10px 0;font-size:15px;
 }
-.secondary{background:#344767;color:white}
-textarea,input,select{
- width:100%;padding:13px;margin:7px 0;
- border-radius:9px;border:1px solid #455775;
- background:#0e1729;color:white;
+.card textarea{min-height:100px}
+.action{
+ background:#eee;color:#111;padding:12px 18px;
+ border:0;border-radius:10px;margin:5px 0;
+ font-weight:bold;
 }
-textarea{min-height:110px;resize:vertical}
-#code{min-height:280px;font-family:monospace}
-iframe{
- width:100%;height:400px;background:white;
- border:0;border-radius:10px;
+.output{
+ background:#171717;padding:15px;
+ border-radius:10px;white-space:pre-wrap;
+ overflow-wrap:anywhere;margin-top:12px;
 }
-img,video{
- max-width:100%;max-height:300px;
- border-radius:10px;margin-top:10px;
-}
-#chat{
- height:250px;overflow:auto;
- background:#0c1527;padding:12px;
+.back{
+ background:#383838;border:0;padding:10px 14px;
  border-radius:10px;
 }
-.message{
- padding:10px;margin:8px 0;
- border-radius:10px;background:#273955;
- white-space:pre-wrap;overflow-wrap:anywhere;
+@media(max-width:600px){
+ .welcome h1{font-size:25px}
+ .home{padding:15px}
+ .page{padding:15px}
 }
-.user{background:#17634f}
-small{color:#bdc9df}
-footer{text-align:center;padding:25px;color:#aab6ce}
 </style>
 </head>
-
 <body>
 
 <header>
-<h1>🤖 VIVEK AI STUDIO PRO</h1>
-<p>Your Personal AI & Coding Workspace</p>
-<small>Learn • Create • Build • Explore</small>
+ <div class="brand">✦ Vivek AI</div>
+ <button class="menuBtn" onclick="toggleMenu()">⋮</button>
 </header>
 
-<nav>
-<button onclick="show('home')">🏠 Home</button>
-<button onclick="show('chatpage')">🤖 Assistant</button>
-<button onclick="show('builder')">💻 App Builder</button>
-<button onclick="show('media')">🎨 Media</button>
-<button onclick="show('teacher')">📚 Teacher</button>
-</nav>
+<div class="menu" id="menu">
+ <button onclick="openPage('home')">✦ New Chat</button>
+ <button onclick="openPage('master')">⚡ AI Master</button>
+ <button onclick="openPage('app')">📱 App Builder</button>
+ <button onclick="openPage('website')">🌐 Website Builder</button>
+ <button onclick="openPage('code')">💻 App Code Builder</button>
+ <button onclick="openPage('english')">📚 English Learning</button>
+ <button onclick="openPage('python')">🐍 Python</button>
+ <button onclick="openPage('java')">☕ Java</button>
+ <button onclick="openPage('js')">🟨 JavaScript</button>
+ <button onclick="openPage('settings')">⚙️ Settings</button>
+</div>
 
 <main>
 
-<section id="home" class="page">
-<div class="card">
-<h2>Welcome to Vivek AI Studio!</h2>
-<p>अपना आइडिया लिखो और अपना पहला वेबसाइट प्रोजेक्ट बनाओ।</p>
-<button onclick="show('builder')">Start Building 🚀</button>
-</div>
+<section class="home" id="home">
+ <div class="welcome">
+  <h1>नमस्ते! 👋</h1>
+  <p>आज मैं आपकी क्या मदद कर सकता हूँ?</p>
+ </div>
 
-<div class="card">
-<h2>✨ Your Workspace</h2>
-<p>💻 HTML, CSS, JavaScript Coding</p>
-<p>🎙️ Voice Input</p>
-<p>🎨 Image & Video Preview</p>
-<p>🌐 Live Website Preview</p>
-<p>📚 English & Coding Lessons</p>
-</div>
+ <div class="inputBox">
+  <textarea id="question"
+  placeholder="मुझसे कुछ भी पूछें..."
+  onkeydown="enterSend(event)"></textarea>
+
+  <div class="tools">
+   <div class="toolGroup">
+    <button class="tool" onclick="document.getElementById('file').click()">＋</button>
+    <input type="file" id="file" hidden>
+    <button class="tool" onclick="voiceInput()">🎙️</button>
+   </div>
+   <button class="send" onclick="sendMessage()">↑</button>
+  </div>
+ </div>
 </section>
 
-<section id="chatpage" class="page" hidden>
-<div class="card">
-<h2>🤖 AI Assistant</h2>
-<div id="chat">
-<div class="message">नमस्ते! मैं Vivek AI Studio Assistant हूँ। अपना सवाल लिखो।</div>
-</div>
-<textarea id="question" placeholder="Ask me anything about coding, websites or English..."></textarea>
-<button onclick="ask()">Send</button>
-<button class="secondary" onclick="voiceInput('question')">🎙️ Speak</button>
-<button class="secondary" onclick="readChat()">🔊 Listen</button>
-<small>यह शुरुआती Assistant स्थानीय नियमों और जवाबों पर चलता है। असली AI के लिए Backend जोड़ना होगा।</small>
-</div>
+<section class="chat" id="chat"></section>
+
+<section class="page" id="master">
+ <button class="back" onclick="openPage('home')">← वापस</button>
+ <h2>⚡ AI Master</h2>
+ <div class="card">
+ <textarea id="masterTask" placeholder="आप क्या करवाना चाहते हैं?"></textarea>
+ <button class="action" onclick="generate('masterTask','masterOut')">Generate</button>
+ <div class="output" id="masterOut"></div>
+ </div>
 </section>
 
-<section id="builder" class="page" hidden>
-<div class="card">
-<h2>💻 AI App Builder</h2>
-<p>तुम कैसी वेबसाइट बनाना चाहते हो?</p>
-<textarea id="task" placeholder="Example: Make a beautiful school website with courses, contact and admission buttons..."></textarea>
-<button onclick="build()">Generate Website Code</button>
-<button class="secondary" onclick="voiceInput('task')">🎙️ Speak Task</button>
-</div>
-
-<div class="card">
-<h2>📝 Generated Code</h2>
-<textarea id="code" spellcheck="false" placeholder="Your code appears here..."></textarea>
-<button onclick="preview()">▶ Preview</button>
-<button onclick="downloadCode()">⬇ Download</button>
-<button class="secondary" onclick="copyCode()">Copy</button>
-</div>
-
-<div class="card">
-<h2>🌐 Live Preview</h2>
-<iframe id="frame" sandbox="allow-scripts"></iframe>
-</div>
+<section class="page" id="app">
+ <button class="back" onclick="openPage('home')">← वापस</button>
+ <h2>📱 App Builder</h2>
+ <div class="card">
+ <input id="appName" placeholder="ऐप का नाम">
+ <textarea id="appDesc" placeholder="ऐप कैसा बनाना है?"></textarea>
+ <button class="action" onclick="makeApp()">Create App</button>
+ <div id="appOut" class="output"></div>
+ </div>
 </section>
 
-<section id="media" class="page" hidden>
-<div class="card">
-<h2>🎨 Image Studio</h2>
-<p>अपनी इमेज अपलोड करो और देखो।</p>
-<input type="file" accept="image/*" onchange="imagePreview(event)">
-<div id="imageOutput"></div>
-</div>
-
-<div class="card">
-<h2>🎬 Video Studio</h2>
-<p>अपना वीडियो अपलोड करके Preview करो।</p>
-<input type="file" accept="video/*" onchange="videoPreview(event)">
-<div id="videoOutput"></div>
-<p><small>यहाँ वीडियो अपलोड और प्रीव्यू होगा। नया AI वीडियो बनाने के लिए अलग सेवा चाहिए।</small></p>
-</div>
+<section class="page" id="website">
+ <button class="back" onclick="openPage('home')">← वापस</button>
+ <h2>🌐 Website Builder</h2>
+ <div class="card">
+ <input id="webName" placeholder="वेबसाइट का नाम">
+ <textarea id="webDesc" placeholder="वेबसाइट कैसी चाहिए?"></textarea>
+ <button class="action" onclick="makeWebsite()">Create Website</button>
+ <div id="webOut" class="output"></div>
+ </div>
 </section>
 
-<section id="teacher" class="page" hidden>
-<div class="card">
-<h2>📚 English Teacher</h2>
-<p id="english">Today's sentence: I want to learn English.</p>
-<button onclick="nextLesson()">Next Sentence</button>
-<button class="secondary" onclick="speakEnglish()">🔊 Listen</button>
-</div>
+<section class="page" id="code">
+ <button class="back" onclick="openPage('home')">← वापस</button>
+ <h2>💻 App Code Builder</h2>
+ <div class="card">
+ <select id="lang">
+ <option>HTML</option>
+ <option>CSS</option>
+ <option>JavaScript</option>
+ <option>Python</option>
+ <option>Java</option>
+ </select>
+ <textarea id="codeTask" placeholder="कोड में क्या बनाना है?"></textarea>
+ <button class="action" onclick="makeCode()">Generate Code</button>
+ <div id="codeOut" class="output"></div>
+ <button class="action" onclick="copyText('codeOut')">Copy Code</button>
+ <button class="action" onclick="downloadText('codeOut')">Download</button>
+ </div>
+</section>
 
-<div class="card">
-<h2>💻 Coding Teacher</h2>
-<p>HTML वेबसाइट बनाता है। CSS डिजाइन करता है। JavaScript वेबसाइट में इंटरैक्टिव फीचर जोड़ता है।</p>
-<button onclick="explainCode()">Explain Coding</button>
-<div id="explanation"></div>
-</div>
+<section class="page" id="english">
+ <button class="back" onclick="openPage('home')">← वापस</button>
+ <h2>📚 English Learning</h2>
+ <div class="card">
+ <textarea id="engTask" placeholder="हिंदी या अंग्रेजी में वाक्य लिखें"></textarea>
+ <button class="action" onclick="englishHelp()">Learn English</button>
+ <div id="engOut" class="output"></div>
+ </div>
+</section>
+
+<section class="page" id="python">
+ <button class="back" onclick="openPage('home')">← वापस</button>
+ <h2>🐍 Python Assistant</h2>
+ <div class="card">
+ <textarea id="pythonTask" placeholder="Python में क्या बनाना है?"></textarea>
+ <button class="action" onclick="languageCode('pythonTask','pythonOut','Python')">Generate</button>
+ <div id="pythonOut" class="output"></div>
+ </div>
+</section>
+
+<section class="page" id="java">
+ <button class="back" onclick="openPage('home')">← वापस</button>
+ <h2>☕ Java Assistant</h2>
+ <div class="card">
+ <textarea id="javaTask" placeholder="Java में क्या बनाना है?"></textarea>
+ <button class="action" onclick="languageCode('javaTask','javaOut','Java')">Generate</button>
+ <div id="javaOut" class="output"></div>
+ </div>
+</section>
+
+<section class="page" id="js">
+ <button class="back" onclick="openPage('home')">← वापस</button>
+ <h2>🟨 JavaScript Assistant</h2>
+ <div class="card">
+ <textarea id="jsTask" placeholder="JavaScript में क्या बनाना है?"></textarea>
+ <button class="action" onclick="languageCode('jsTask','jsOut','JavaScript')">Generate</button>
+ <div id="jsOut" class="output"></div>
+ </div>
+</section>
+
+<section class="page" id="settings">
+ <button class="back" onclick="openPage('home')">← वापस</button>
+ <h2>⚙️ Settings</h2>
+ <div class="card">
+ <p>Vivek AI Master Pro</p>
+ <p>Version 3.0</p>
+ <button class="action" onclick="toggleTheme()">Change Theme</button>
+ </div>
 </section>
 
 </main>
 
-<footer>
-<p>Made with ❤️ by Vivek</p>
-<p>Vivek AI Studio PRO © 2026</p>
-</footer>
+<div class="bottom">Vivek AI can make mistakes. Check important information.</div>
 
 <script>
-function show(id){
- document.querySelectorAll('.page').forEach(p=>p.hidden=true);
- document.getElementById(id).hidden=false;
- window.scrollTo(0,0);
+let messages=[];
+
+function toggleMenu(){
+ let m=document.getElementById('menu');
+ m.style.display=m.style.display==='block'?'none':'block';
 }
 
-function build(){
- let task=document.getElementById('task').value.trim();
- if(!task){alert('पहले अपना आइडिया लिखो!');return;}
+function openPage(id){
+ document.getElementById('menu').style.display='none';
+ document.querySelectorAll('.page,.home,.chat')
+ .forEach(x=>x.style.display='none');
 
- let safe=task.replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;',
- '"':'&quot;',"'":'&#39;'
- })[c]);
-
- let title='My New Website';
- let heading='Welcome to My Website';
-
- if(/school|विद्यालय/i.test(task)){
- title='School Website';heading='Welcome to Our School';
- }
- if(/shop|store|shopping/i.test(task)){
- title='Shopping Website';heading='Welcome to Our Store';
- }
- if(/portfolio/i.test(task)){
- title='My Portfolio';heading='Welcome to My Portfolio';
- }
- if(/game|खेल/i.test(task)){
- title='My Game';heading='Welcome to My Game';
- }
- if(/english|अंग्रेजी/i.test(task)){
- title='English Learning';heading='Learn English Every Day';
- }
-
- let html=`<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title}</title>
-<style>
-body{margin:0;background:#101827;color:white;
-font-family:Arial;text-align:center;padding:30px 15px}
-main{max-width:700px;margin:auto;padding:35px 15px;
-background:#20314e;border-radius:20px}
-h1{color:#40e5b5}
-button{padding:13px 22px;background:#40e5b5;
-border:0;border-radius:10px}
-p{line-height:1.7}
-</style>
-</head>
-<body>
-<main>
-<h1>${heading}</h1>
-<p>${safe}</p>
-<button onclick="alert('Welcome!')">Get Started</button>
-</main>
-</body>
-</html>`;
-
- document.getElementById('code').value=html;
- preview();
- alert('Starter website code generated!');
-}
-
-function preview(){
- let code=document.getElementById('code').value;
- document.getElementById('frame').srcdoc=code;
-}
-
-function downloadCode(){
- let code=document.getElementById('code').value;
- if(!code.trim()){alert('पहले कोड बनाओ!');return;}
- let blob=new Blob([code],{type:'text/html'});
- let url=URL.createObjectURL(blob);
- let a=document.createElement('a');
- a.href=url;a.download='my-website.html';
- a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function copyCode(){
- let code=document.getElementById('code').value;
- if(!code.trim()){alert('कोड खाली है!');return;}
- if(navigator.clipboard){
- navigator.clipboard.writeText(code)
- .then(()=>alert('Code copied!'))
- .catch(()=>alert('Select and copy the code manually.'));
+ if(id==='home'){
+  document.getElementById('home').style.display='flex';
+  document.getElementById('chat').style.display='none';
  }else{
- alert('Code select करके Copy करो।');
+  document.getElementById(id).style.display='block';
  }
-}
-
-function imagePreview(event){
- let file=event.target.files[0];
- if(!file)return;
- if(!file.type.startsWith('image/'))return;
- let url=URL.createObjectURL(file);
- document.getElementById('imageOutput').innerHTML='';
- let img=document.createElement('img');
- img.src=url;
- document.getElementById('imageOutput').appendChild(img);
-}
-
-function videoPreview(event){
- let file=event.target.files[0];
- if(!file)return;
- if(!file.type.startsWith('video/'))return;
- let url=URL.createObjectURL(file);
- document.getElementById('videoOutput').innerHTML='';
- let v=document.createElement('video');
- v.src=url;v.controls=true;
- document.getElementById('videoOutput').appendChild(v);
-}
-
-function voiceInput(target){
- let Recognition=window.SpeechRecognition||
- window.webkitSpeechRecognition;
- if(!Recognition){
- alert('इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।');
- return;
- }
- let r=new Recognition();
- r.lang='hi-IN';
- r.onresult=e=>{
- document.getElementById(target).value=
- e.results[0][0].transcript;
- };
- r.onerror=()=>alert('माइक्रोफोन की अनुमति जाँचें।');
- r.start();
-}
-
-function speak(text,lang='hi-IN'){
- if(!('speechSynthesis' in window)){
- alert('Speech सुविधा उपलब्ध नहीं है।');return;
- }
- speechSynthesis.cancel();
- let u=new SpeechSynthesisUtterance(text);
- u.lang=lang;
- speechSynthesis.speak(u);
-}
-
-function ask(){
- let q=document.getElementById('question').value.trim();
- if(!q)return;
- addMessage(q,'user');
- let answer='मैं तुम्हारी मदद कर सकता हूँ! ';
-
- if(/html|website|वेबसाइट/i.test(q)){
- answer+='HTML वेबसाइट का ढाँचा बनाता है। CSS उसका डिजाइन करता है और JavaScript उसमें काम करने वाले फीचर जोड़ता है।';
- }else if(/python|coding|code|कोड/i.test(q)){
- answer+='कोडिंग सीखने के लिए पहले HTML, CSS और JavaScript से शुरुआत करो। छोटे प्रोजेक्ट बनाकर अभ्यास करो।';
- }else if(/english|अंग्रेजी/i.test(q)){
- answer+='आज का वाक्य है: I am learning something new. इसका अर्थ है: मैं कुछ नया सीख रहा हूँ।';
- }else if(/security|hacking|साइबर/i.test(q)){
- answer+='Cybersecurity में नेटवर्क, पासवर्ड सुरक्षा और अपने अधिकृत टेस्ट लैब में सुरक्षित अभ्यास सीख सकते हो।';
- }else{
- answer+='इस सवाल पर मैं अभी सीमित स्थानीय मदद दे सकता हूँ। असली AI उत्तरों के लिए सुरक्षित AI Backend जोड़ना होगा।';
- }
- addMessage(answer,'bot');
- document.getElementById('question').value='';
 }
 
 function addMessage(text,type){
- let box=document.getElementById('chat');
+ let chat=document.getElementById('chat');
  let div=document.createElement('div');
- div.className='message '+(type==='user'?'user':'');
- div.textContent=(type==='user'?'You: ':'Assistant: ')+text;
- box.appendChild(div);
- box.scrollTop=box.scrollHeight;
+ div.className='msg '+(type==='user'?'userMsg':'aiMsg');
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
 }
 
-function readChat(){
- let messages=document.querySelectorAll('#chat .message');
- let last=messages[messages.length-1];
- if(last)speak(last.textContent);
+function localAnswer(q){
+ let t=q.toLowerCase();
+
+ if(t.includes('नमस्ते')||t.includes('hello'))
+ return 'नमस्ते! मैं Vivek AI हूँ। आप क्या जानना चाहते हैं?';
+
+ if(t.includes('python'))
+ return 'Python Example:\n\nprint("Hello World")\n\nयह Python का एक शुरुआती उदाहरण है।';
+
+ if(t.includes('java'))
+ return 'Java Example:\n\npublic class Main {\n public static void main(String[] args) {\n System.out.println("Hello World");\n }\n}';
+
+ if(t.includes('javascript'))
+ return 'JavaScript Example:\n\nconsole.log("Hello World");';
+
+ if(t.includes('html')||t.includes('website'))
+ return '<h1>Welcome to My Website</h1>\n<p>Hello World</p>';
+
+ if(t.includes('english')||t.includes('इंग्लिश'))
+ return 'English Lesson:\nनमस्ते = Hello\nधन्यवाद = Thank you\nआप कैसे हैं? = How are you?';
+
+ return 'आपका सवाल: '+q+
+ '\n\nमैं अभी Demo Mode में हूँ। असली AI जवाब के लिए सुरक्षित AI API और Backend जोड़ना जरूरी है।';
 }
 
-let lessons=[
-'I am learning English. - मैं अंग्रेज़ी सीख रहा हूँ।',
-'I love coding. - मुझे कोडिंग पसंद है।',
-'I can build an app. - मैं ऐप बना सकता हूँ।',
-'Please teach me. - कृपया मुझे सिखाइए।',
-'I understand. - मैं समझ गया।'
-];
-let lessonIndex=0;
+function sendMessage(){
+ let input=document.getElementById('question');
+ let q=input.value.trim();
+ if(!q)return;
 
-function nextLesson(){
- lessonIndex=(lessonIndex+1)%lessons.length;
- document.getElementById('english').textContent=lessons[lessonIndex];
+ document.getElementById('home').style.display='none';
+ document.getElementById('chat').style.display='flex';
+
+ addMessage(q,'user');
+ messages.push({role:'user',content:q});
+ input.value='';
+
+ setTimeout(()=>{
+  let answer=localAnswer(q);
+  addMessage(answer,'ai');
+  messages.push({role:'assistant',content:answer});
+ },400);
 }
 
-function speakEnglish(){
- speak(document.getElementById('english').textContent,'en-US');
+function enterSend(e){
+ if(e.key==='Enter'&&!e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
 }
 
-function explainCode(){
- document.getElementById('explanation').textContent=
- 'HTML पेज का ढाँचा बनाता है। CSS रंग, आकार और डिजाइन देता है। JavaScript बटन और दूसरे इंटरैक्टिव फीचर चलाता है।';
+function generate(inputId,outId){
+ let q=document.getElementById(inputId).value.trim();
+ if(!q)return;
+ document.getElementById(outId).textContent=localAnswer(q);
+}
+
+function makeApp(){
+ let name=document.getElementById('appName').value||'My App';
+ let desc=document.getElementById('appDesc').value;
+ document.getElementById('appOut').textContent=
+ '<!DOCTYPE html>\n<html>\n<head>\n<title>'+name+'</title>\n</head>\n<body>\n<h1>'+name+'</h1>\n<p>'+desc+'</p>\n</body>\n</html>';
+}
+
+function makeWebsite(){
+ let name=document.getElementById('webName').value||'My Website';
+ let desc=document.getElementById('webDesc').value;
+ let html='<!DOCTYPE html>\n<html>\n<head>\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+name+'</title>\n<style>body{font-family:Arial;text-align:center;padding:30px;background:#111827;color:white}h1{color:#66aaff}</style>\n</head>\n<body>\n<h1>'+name+'</h1>\n<p>'+desc+'</p>\n</body>\n</html>';
+ document.getElementById('webOut').textContent=html;
+}
+
+function makeCode(){
+ let lang=document.getElementById('lang').value;
+ let task=document.getElementById('codeTask').value;
+ let code='';
+
+ if(lang==='HTML')
+ code='<!DOCTYPE html>\n<html>\n<body>\n<h1>Hello World</h1>\n<p>'+task+'</p>\n</body>\n</html>';
+ else if(lang==='CSS')
+ code='body {\n background: #212121;\n color: white;\n font-family: Arial;\n}';
+ else if(lang==='JavaScript')
+ code='// JavaScript Project\nconsole.log('+JSON.stringify(task)+');';
+ else if(lang==='Python')
+ code='# Python Project\nprint('+JSON.stringify(task)+')';
+ else
+ code='public class Main {\n public static void main(String[] args) {\n System.out.println('+JSON.stringify(task)+');\n }\n}';
+
+ document.getElementById('codeOut').textContent=code;
+}
+
+function englishHelp(){
+ let q=document.getElementById('engTask').value;
+ document.getElementById('engOut').textContent=
+ 'आपका वाक्य: '+q+
+ '\n\nDemo English Practice:\nHello = नमस्ते\nThank you = धन्यवाद\nGood morning = सुप्रभात';
+}
+
+function languageCode(input,out,lang){
+ let q=document.getElementById(input).value;
+ document.getElementById(out).textContent=
+ lang+' Demo:\n\n'+localAnswer(lang+' '+q);
+}
+
+function copyText(id){
+ navigator.clipboard.writeText(
+ document.getElementById(id).textContent
+ ).then(()=>alert('Code Copied!'))
+ .catch(()=>alert('Copy उपलब्ध नहीं है'));
+}
+
+function downloadText(id){
+ let text=document.getElementById(id).textContent;
+ let blob=new Blob([text],{type:'text/plain'});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement('a');
+ a.href=url;
+ a.download='vivek-ai-code.txt';
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function voiceInput(){
+ let Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){
+  alert('Voice Input इस ब्राउज़र में उपलब्ध नहीं है।');
+  return;
+ }
+ let rec=new Speech();
+ rec.lang='hi-IN';
+ rec.onresult=e=>{
+  document.getElementById('question').value=
+  e.results[0][0].transcript;
+ };
+ rec.start();
+}
+
+function toggleTheme(){
+ document.body.style.background=
+ document.body.style.background==='rgb(255, 255, 255)'?'#212121':'white';
+ document.body.style.color=
+ document.body.style.color==='rgb(238, 238, 238)'?'#222':'#eee';
 }
 </script>
+
 </body>
-</html>
-
-
+ </html>
+ 
