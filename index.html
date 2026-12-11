@@ -1,1 +1,70 @@
 
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivek AI Studio</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 25px;
+}
+.box {
+  background: #202e49;
+  padding: 25px;
+  border-radius: 18px;
+  max-width: 600px;
+  margin: auto;
+}
+h1 { color: #40e5b5; }
+textarea {
+  width: 95%;
+  height: 100px;
+  padding: 10px;
+  border-radius: 10px;
+}
+button {
+  background: #40e5b5;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  margin: 8px;
+}
+#result { margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🤖 Vivek AI Studio</h1>
+<p>Welcome to your personal AI Studio!</p>
+
+<textarea id="task"
+placeholder="Write your app idea here..."></textarea>
+
+<br>
+<button onclick="generate()">Generate Code</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function generate() {
+  let task = document.getElementById("task").value;
+  if (!task.trim()) {
+    alert("Please enter your task!");
+    return;
+  }
+
+  document.getElementById("result").innerHTML =
+    "<h2>Your App Idea</h2><p></p>";
+
+  document.querySelector("#result p").textContent = task;
+}
+</script>
+</body>
+</html>
